@@ -1,4 +1,4 @@
-const backendUrl = "http://localhost:5000";
+const backendUrl = import.meta.env.VITE_API_URL;
 
 const summaryApi = {
   user: {
