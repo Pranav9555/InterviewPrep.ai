@@ -1,15 +1,15 @@
 import jwt from "jsonwebtoken";
 
 const gentoken = (userId) => {
-  try {
-   const token =  jwt.sign({userId},process.env.JWT_SECRET,{expiresIn : '7d'});
-
-   return token;
-
+  if (!process.env.JWT_SECRET) {
+    throw new Error("JWT_SECRET is not defined");
   }
-  catch(error) {
-    console.log("error",error);
-  }
-}
+
+  return jwt.sign(
+    { userId },
+    process.env.JWT_SECRET,
+    { expiresIn: "7d" }
+  );
+};
 
 export default gentoken;
