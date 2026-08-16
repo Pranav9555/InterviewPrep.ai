@@ -12,7 +12,7 @@ import interviewRouter from "./routes/interview.route.js";
 dotenv.config();
 
 // // Override DNS resolution (if required for MongoDB Atlas locally)
-// dns.setServers(["8.8.8.8", "1.1.1.1"]);
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const app = express();
 const PORT = process.env.PORT || 6000;
@@ -22,16 +22,18 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL,
+    origin: [
+      process.env.FRONTEND_URL,
+      "http://localhost:5173",
+    ],
     credentials: true,
-  })
+  }),
 );
 
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/user", userRoute);
 app.use("/api/interview", interviewRouter);
-
 
 // Start Server safely AFTER Database Connection
 const startServer = async () => {

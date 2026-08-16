@@ -9,8 +9,8 @@ import Navbar from "../components/Navbar";
 function Home() {
   return (
     <div
-      className="bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: `url(${bg})` }}
+      className="home-background bg-cover bg-center bg-no-repeat"
+       style={{ "--desktop-bg": `url(${bg})` }}
     >
       <Navbar />
       <FloatingWhatsApp

@@ -5,6 +5,16 @@ body {
   scroll-behavior: smooth;
 }
 
+.home-background {
+  background-image: var(--desktop-bg);
+}
+
+@media (max-width: 768px) {
+  .home-background {
+    background-image: url("/bg3.webp");
+  }
+}
+
 /* Shine efect for hero section buttons  */
 .premium-btn::selection{
     background:transparent;

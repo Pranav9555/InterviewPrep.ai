@@ -18,7 +18,7 @@ function Hero() {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-4 text-sm font-medium text-green-700 backdrop-blur-sm"
+          className="mt-4 inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-4 text-sm font-medium text-green-700 backdrop-blur-sm"
         >
           <img
             loading="lazy"
