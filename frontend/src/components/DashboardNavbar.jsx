@@ -80,18 +80,18 @@ function DashboardNavbar() {
   const userInitial = userData?.user?.name?.charAt(0)?.toUpperCase();
 
   return (
-    <nav className="flex justify-center px-4 ">
+    <nav className="flex justify-center px-4 pt-3 sm:pt-4">
       <motion.div
         initial={{ opacity: 0, y: -40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.5 }}
-        className="bg-white w-full max-w-6xl rounded-[24px] shadow-sm border border-gray-200 px-4 sm:px-6 md:px-8  sm:py-4 flex justify-between items-center relative"
+        className="bg-white w-full max-w-6xl rounded-[24px] shadow-sm border border-gray-200 px-4 sm:px-6 md:px-8 py-3 sm:py-4 flex justify-between items-center relative"
       >
         <img
           src="./InterviewPrep_logo.png"
           loading="lazy"
           alt="interviewPrep.ai logo"
-          className="cursor-pointer h-12 sm:h-9 w-auto shrink-0"
+          className="cursor-pointer h-7 sm:h-9 w-auto shrink-0"
         />
 
         <div className="flex items-center gap-2 sm:gap-4 md:gap-6 relative">
@@ -110,7 +110,7 @@ function DashboardNavbar() {
                 setShowCreditPopup(!showCreditPopup);
               }}
             >
-              <img src={CoinLogo} alt="" loading="lazy" className="w-7 h-7" />
+              <img src={CoinLogo} alt="" loading="lazy" className="w-5 h-5 sm:w-7 sm:h-7" />
               {userData?.user?.credits || 0}
             </button>
 
@@ -130,8 +130,8 @@ function DashboardNavbar() {
                     type="button"
                     className="w-full bg-black text-white py-2 rounded-lg text-sm transition cursor-pointer"
                     onClick={() => navigate("/pricing")}
-                    whileTap={{scale : 0.9}}
-                    whileHover={{scale : 1.05}}
+                    whileTap={{ scale: 0.9 }}
+                    whileHover={{ scale: 1.05 }}
                   >
                     Buy more Credits
                   </motion.button>
@@ -145,7 +145,7 @@ function DashboardNavbar() {
             <button
               type="button"
               aria-label="Open account menu"
-              className="cursor-pointer w-9 h-9 bg-gradient-to-br from-green-600 to-blue-600 text-white rounded-full flex items-center justify-center font-semibold"
+              className="cursor-pointer w-9 h-9 bg-gradient-to-br from-green-600 to-blue-600 text-white rounded-full flex items-center justify-center font-semibold shrink-0"
               onClick={() => {
                 if (!userData) {
                   setShowAuth(true);
@@ -205,7 +205,7 @@ function DashboardNavbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => !loggingOut && setLogoutModal(false)}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm px-4"
             >
               <motion.div
                 initial={{ scale: 0.9, opacity: 0, y: -20 }}
@@ -213,19 +213,19 @@ function DashboardNavbar() {
                 exit={{ scale: 0.9, opacity: 0, y: -20 }}
                 transition={{ duration: 0.25 }}
                 onClick={(e) => e.stopPropagation()}
-                className="w-[90%] max-w-md rounded-2xl bg-white p-6 shadow-2xl"
+                className="w-full max-w-md rounded-2xl bg-white p-5 sm:p-6 shadow-2xl"
               >
                 {/* Warning Icon */}
                 <div className="flex justify-center">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-red-100">
-                    <span className="text-3xl">⚠️</span>
+                  <div className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-red-100">
+                    <span className="text-2xl sm:text-3xl">⚠️</span>
                   </div>
                 </div>
 
-                <h2 className="mt-5 text-center text-2xl font-semibold text-gray-900">
+                <h2 className="mt-4 sm:mt-5 text-center text-xl sm:text-2xl font-semibold text-gray-900">
                   Logout?
                 </h2>
-                <p className="mt-2 text-center text-gray-500">
+                <p className="mt-2 text-center text-sm sm:text-base text-gray-500">
                   Are you sure you want to log out of your account?
                 </p>
 
@@ -238,7 +238,7 @@ function DashboardNavbar() {
                     type="button"
                     onClick={() => setLogoutModal(false)}
                     disabled={loggingOut}
-                    className="flex-1 rounded-lg border border-gray-300 py-2.5 font-medium transition hover:bg-gray-100 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                    className="flex-1 rounded-lg border border-gray-300 py-2.5 text-sm sm:text-base font-medium transition hover:bg-gray-100 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -247,7 +247,7 @@ function DashboardNavbar() {
                     type="button"
                     onClick={handleLogout}
                     disabled={loggingOut}
-                    className="flex-1 rounded-lg bg-red-600 py-2.5 font-medium text-white transition hover:bg-red-700 disabled:opacity-60 cursor-pointer"
+                    className="flex-1 rounded-lg bg-red-600 py-2.5 text-sm sm:text-base font-medium text-white transition hover:bg-red-700 disabled:opacity-60 cursor-pointer"
                   >
                     {loggingOut ? "Logging out..." : "Logout"}
                   </button>
