@@ -1,41 +1,24 @@
 import jwt from "jsonwebtoken";
 
-const isAuth = (req, res, next) => {
+const isAuth = async (req,res,next) => {
   try {
-    console.log("========== AUTH CHECK ==========");
-    console.log("Origin:", req.headers.origin);
-    console.log("Cookies:", req.cookies);
+    const token = req.cookies.token;
 
-    const token = req.cookies?.token;
-
-    if (!token) {
-      console.log("❌ TOKEN NOT FOUND");
-
-      return res.status(401).json({
-        success: false,
-        message: "Token not found",
-      });
+    if(!token) {
+      return res.status(400).json({success:false,message : "Token not Found"});
     }
-
-    const decoded = jwt.verify(
-      token,
-      process.env.JWT_SECRET
-    );
-
-    console.log("✅ TOKEN VALID");
-    console.log("User ID:", decoded.userId);
-
-    req.userId = decoded.userId;
+    const verifyToken = await jwt.verify(token,process.env.JWT_SECRET);
+    if(!verifyToken) {
+      return res.status(400).json({success:false,message : "User Token is not valid"});
+    }
+    req.userId = verifyToken.userId;
 
     next();
-  } catch (error) {
-    console.error("❌ AUTH ERROR:", error.message);
-
-    return res.status(401).json({
-      success: false,
-      message: "Invalid or expired token",
-    });
   }
-};
+  catch(error) {
+    return res.status(500).json({success:false,message : `isAuth error ${error}`});
+  }
+
+}
 
 export default isAuth;
